@@ -28,7 +28,7 @@
 		{#if field.label || field.help}
 			<div>
 				{#if field.label}
-					<label class="text-sm font-semibold text-foreground">
+					<label class="text-sm font-semibold text-foreground {field.hide_label ? 'sr-only' : ''}">
 						{translateLabel(field.label)}
 						{#if field.validate?.required}
 							<span class="text-red-500">*</span>
@@ -53,7 +53,8 @@
 						{error ? 'border-destructive ring-1 ring-destructive' : 'border-input'}
 						{field.prepend && field.append ? '' : field.prepend ? 'rounded-r-lg' : field.append ? 'rounded-l-lg' : 'rounded-lg'}"
 					value={value ?? field.default ?? ''}
-					placeholder={translateLabel(field.placeholder)}
+					aria-label={translateLabel(field.label ?? field.placeholder)}
+                                  placeholder={translateLabel(field.placeholder)}
 					disabled={field.disabled}
 					readonly={field.readonly}
 					min={field.min}
@@ -72,7 +73,8 @@
 				type={inputType}
 				class="flex h-10 w-full rounded-lg border bg-muted/50 px-3 py-2 text-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring {fieldSizeClass(field.size)} {error ? 'border-destructive ring-1 ring-destructive' : 'border-input'}"
 				value={value ?? field.default ?? ''}
-				placeholder={translateLabel(field.placeholder)}
+				aria-label={translateLabel(field.label ?? field.placeholder)}
+                                  placeholder={translateLabel(field.placeholder)}
 				disabled={field.disabled}
 				readonly={field.readonly}
 				min={field.min}

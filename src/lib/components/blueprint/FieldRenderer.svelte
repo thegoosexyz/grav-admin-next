@@ -21,6 +21,7 @@
 	import MultilevelField from './fields/MultilevelField.svelte';
 	import PageMediaField from './fields/PageMediaField.svelte';
 	import DateTimeField from './fields/DateTimeField.svelte';
+import ResourceTableField from './fields/ResourceTableField.svelte';
 	import TaxonomyField from './fields/TaxonomyField.svelte';
 	import FolderSlugField from './fields/FolderSlugField.svelte';
 	import FilePickerField from './fields/FilePickerField.svelte';
@@ -390,6 +391,9 @@
 			{/if}
 		</div>
 	</div>
+
+{:else if field.type === 'resource-table'}
+  <ResourceTableField {field} />
 
 {:else if field.type === 'datetime'}
 	<DateTimeField {field} {value} onchange={committingOnchange} />
